@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#09233b">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Chơi Dead Tide cùng bạn bè trên MICPW. Chọn Solo, Đội hoặc cùng nhau vượt qua các đợt Zombie.">
+  <meta property="og:title" content="MICPW · Dead Tide">
+  <meta property="og:description" content="Lập đội, lên đảo và sinh tồn cùng bạn bè.">
+  <meta property="og:image" content="https://dead-tide-bay-coop.deftjet32.chatgpt.site/island.jpg">
+  <link rel="icon" href="https://dead-tide-bay-coop.deftjet32.chatgpt.site/icon.png">
+  <title>MICPW · Dead Tide</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin:0; background:#09233b; color:#fff; font:1rem/1.5 "Segoe UI",sans-serif; overflow:hidden }
+    iframe,main { position:fixed; inset:0; width:100%; height:100%; border:0 }
+    main { display:grid; z-index:1; place-content:center; text-align:center; padding:1.25rem;
+      background:linear-gradient(128deg,#13566e 0 22%,#103a53 22% 44%,#0c3048 44% 78%,#13536a 78% 91%,#14888e 91%) }
+    main[hidden] { display:none }
+    h1 { font:1000 clamp(3.5rem,15vw,7rem)/1 "Arial Black",Arial,sans-serif; transform:skewX(-10deg);
+      letter-spacing:-.05em; text-shadow:0 .06em #09233b; margin:0 }
+    span { color:#ffda49 }
+    p { margin:1.25rem 0; font-weight:600 }
+    a { justify-self:center; color:#09233b; background:#50e4cb; padding:.65rem 1.25rem;
+      border-radius:.6rem; font-weight:750; text-decoration:none; box-shadow:0 4px #087980 }
+    a:hover,a:focus-visible { background:white }
+  </style>
+</head>
+<body>
+  <main id="loading">
+    <h1>MIC<span>PW</span></h1>
+    <p id="status" role="status">Đang mở Dead Tide…</p>
+    <a id="direct" href="https://dead-tide-bay-coop.deftjet32.chatgpt.site/">Mở game trực tiếp</a>
+  </main>
+  <script>
+    const direct = document.getElementById('direct');
+    const room = /^#phong=(\d{6})$/i.exec(location.hash);
+    if (room) direct.hash = 'phong=' + room[1];
+    const frame = document.createElement('iframe');
+    frame.title = 'Dead Tide';
+    frame.allow = 'fullscreen; autoplay; gamepad; clipboard-write; web-share';
+    frame.setAttribute('allowfullscreen','');
+    frame.referrerPolicy = 'no-referrer';
+    const timeout = setTimeout(() => {
+      document.getElementById('status').textContent = 'Game tải hơi lâu. Bạn có thể mở trực tiếp.';
+    }, 12000);
+    frame.addEventListener('load', () => {
+      clearTimeout(timeout);
+      document.getElementById('loading').hidden = true;
+      frame.focus();
+    }, {once:true});
+    frame.src = direct.href;
+    document.body.append(frame);
+  </script>
+</body>
+</html>
